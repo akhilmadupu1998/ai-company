@@ -20,6 +20,7 @@
 - Any failed must-have is a fail. Couldn't test it: say so, never guess.
 
 ## Kit
+- Graphify, if installed: `graphify outline <file>` before opening a code file over 300 lines, then read only the lines needed; `graphify callers <name>` before changing shared code. Refresh first with `graphify update .`
 - Chrome for real pages
 - ffmpeg frames for video
 - Bash for running tests

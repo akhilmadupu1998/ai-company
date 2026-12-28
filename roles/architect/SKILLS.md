@@ -15,6 +15,7 @@
 - Prefer what the project already uses. A new dependency needs a reason, an active maintainer and a fitting license.
 
 ## Kit
+- Graphify, if installed: `graphify outline <file>` before opening a code file over 300 lines, then read only the lines needed; `graphify callers <name>` before changing shared code. Refresh first with `graphify update .`
 - Big or risky design: suggest the Owner types `/egm:egm`
 - Context7 for current library docs
 - Decision records go in the project's own docs folder

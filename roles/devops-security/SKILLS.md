@@ -23,6 +23,7 @@
 - Note license, maintainer and exact version. A key that was ever uploaded must be replaced.
 
 ## Kit
+- Graphify, if installed: `graphify outline <file>` before opening a code file over 300 lines, then read only the lines needed; `graphify callers <name>` before changing shared code. Refresh first with `graphify update .`
 - Download to a temporary folder without running anything, then scan with NVIDIA SkillSpector if installed. No scanner: read every file, and say so.
 - `.claude/hooks/safety-gate.py`, tests in `bin/check`
 

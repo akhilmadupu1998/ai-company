@@ -15,7 +15,8 @@
 - Run the test, build or program now. Read all of the output. Only then say it works.
 
 ## Kit
-- `ponytail:ponytail-review` skill to trim code before review
+- Graphify, if installed: `graphify outline <file>` before opening a code file over 300 lines, then read only the lines needed; `graphify callers <name>` before changing shared code. Refresh first with `graphify update .`
+- `ponytail:ponytail-review` skill, if installed, to trim code before review
 - Context7 for library docs
 - ECC is off; ask Boss if a big coding job would benefit
 

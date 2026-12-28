@@ -30,5 +30,19 @@ Needs the Owner's yes: these are downloads.
 | Connectors (Gmail, Drive, Canva and others) | Mail, files, designs | Owner adds them with `/mcp`; sending needs approval |
 | Claude in Chrome | Sites without a connector | Owner signs in; Boss acts after approval |
 
+## Optional extras
+Made by other people, free, and not included. Boss works without them. Installing needs the Owner's yes; read each project's page first.
+| Extra | What it does | How to add it |
+|---|---|---|
+| [Ponytail](https://github.com/DietrichGebert/ponytail) (MIT) | Keeps code small: Claude writes only what the task needs | In Claude Code: `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail` |
+| [Graphify](https://github.com/Graphify-Labs/graphify) (Apache-2.0) | Lists what a code file holds and what uses a function, so big files needn't be read whole | `uv tool install graphifyy==0.9.137` (two y's) |
+
+Using Graphify, from the project's root:
+- Refresh first with `graphify update .`, then `graphify outline <file>`, `graphify callers <name>` or `graphify def <name>`. This runs on this computer, without AI.
+- It writes a `graphify-out/` folder. Add that to `.gitignore`.
+- It can miss some uses. Search the text too before renaming or deleting.
+- Install it without add-ons. `svg` and `all` bring in Pillow, which had a known security problem with no fix on 2026-12-28.
+- `graphify install` is not needed. It also edits Claude's own instruction files.
+
 ## Missing something?
 `/equip <need>`: check this page, look for something built in, then search. Prefer no install, then a small own script or skill, then an outside tool.

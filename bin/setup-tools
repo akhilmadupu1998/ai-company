@@ -1,0 +1,41 @@
+#!/bin/bash
+# Adds the bigger free tools, inside this folder only. Nothing is installed system-wide.
+# bin/setup-tools media   voice, captions, cutting, ffmpeg, icons   about 600 MB, plus 480 MB at the first captions
+# bin/setup-tools web     page and speed checks                     about 700 MB
+# bin/setup-tools code    security patterns in code                 about 300 MB
+set -euo pipefail
+R=$(cd "$(dirname "$0")/.." && pwd -P); T="$R/tools"
+yes=0; [ "${2:-}" = "--yes" ] && yes=1
+usage() { sed -n '2,5s/^# //p' "$0"; exit "${1:-0}"; }
+ok() { [ $yes = 1 ] && return 0; printf '%s Continue? [y/N] ' "$1"; read -r a || a=n; case "$a" in y|Y|yes) ;; *) echo "Nothing changed."; exit 1;; esac; }
+venv() {
+  command -v uv >/dev/null || { echo "This needs uv, a free Python installer: https://docs.astral.sh/uv/getting-started/installation"; echo "Install it, open a new Terminal window, then run this again."; exit 1; }
+  [ -x "$T/py/bin/python" ] || uv venv -q --python 3.12 "$T/py"
+  uv pip install -q --python "$T/py/bin/python" "$@"
+}
+get() { # address, file, sha256: the file is kept only if it is exactly the one we tested
+  [ -f "$2" ] && return 0
+  curl -fL --progress-bar -o "$2.part" "$1"
+  got=$(python3 -c 'import hashlib,sys; h=hashlib.sha256(); f=open(sys.argv[1],"rb"); [h.update(b) for b in iter(lambda: f.read(1<<20), b"")]; print(h.hexdigest())' "$2.part")
+  [ "$got" = "$3" ] || { echo "The downloaded file isn't the one we tested, so it wasn't used: $2.part"; exit 1; }
+  mv "$2.part" "$2"
+}
+case "${1:-}" in
+  media)
+    ok "This downloads about 600 MB into $T."
+    venv kokoro-onnx==0.7.0 soundfile==0.14.0 pillow==13.0.0 auto-editor==31.13.0 faster-whisper==1.2.1 av==16.1.0 imageio-ffmpeg==0.8.2 yt-dlp==2026.12.12
+    mkdir -p "$T/models"; M=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+    get "$M/kokoro-v1.0.fp16.onnx" "$T/models/kokoro.onnx" c1610a859f3bdea01107e73e50100685af38fff88f5cd8e5c56df109ec880204
+    get "$M/voices-v1.0.bin" "$T/models/voices.bin" bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d ;;
+  web)
+    command -v npm >/dev/null || { echo "This needs Node.js, free: https://nodejs.org"; exit 1; }
+    ok "This downloads about 700 MB: packages into $T/web, and a test browser into Playwright's own folder."
+    cd "$T/web"; npm ci --no-audit --no-fund --loglevel=error; ./node_modules/.bin/playwright install chromium ;;
+  code)
+    ok "This downloads about 300 MB into $T."
+    venv semgrep==1.190.0
+    echo "For package and key checks, also install (free): osv-scanner and gitleaks." ;;
+  ""|help|-h|--help) usage ;;
+  *) usage 1 ;;
+esac
+echo "Ready. See what you have: $T/use help"

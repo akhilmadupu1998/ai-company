@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+__pycache__/
+node_modules/
+tools/py/
+tools/models/
+backups/
+.claude/settings.local.json
+workspace/inbox/*
+workspace/active/*
+workspace/shipped/*
+workspace/trash/
+!workspace/*/.gitkeep

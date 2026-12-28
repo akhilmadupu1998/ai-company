@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Monitor|Read|Write|Edit|NotebookEdit|mcp__.*)$",
+        "hooks": [
+          { "type": "command", "command": "python3", "args": ["-I", "${CLAUDE_PROJECT_DIR}/.claude/hooks/safety-gate.py"], "timeout": 10, "onFailure": "block" }
+        ]
+      }
+    ]
+  }
+}

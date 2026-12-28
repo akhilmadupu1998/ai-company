@@ -1,0 +1,6 @@
+#!/bin/sh
+# Free local tools for every role. `tools/use help` lists them. No account or payment needed.
+T=$(cd "$(dirname "$0")" && pwd -P)
+P="$T/py/bin/python"; [ -x "$P" ] || P=python3
+export DO_NOT_TRACK=1 PYTHONDONTWRITEBYTECODE=1
+exec "$P" -I "$T/run.py" "$@"

@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Compares Gemini's answer with and without a library skill, scored blind. Uses Gemini quota, not Claude.
+bin/skill-test <skill> "<task>" "<criterion>;<criterion>;..."
+Read the two answers yourself too: the judge is a small model and the score is a hint. Never put private data in a task."""
+import json, pathlib, random, re, shutil, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+if len(sys.argv) != 4: sys.exit(__doc__)
+if not shutil.which("agy"): sys.exit("This needs the Gemini command line (agy). Without it, compare two fresh Claude agents by hand.")
+name, task, crit = sys.argv[1], sys.argv[2], [c for c in sys.argv[3].split(";") if c.strip()]
+guide = (pathlib.Path(__file__).resolve().parent.parent / "library" / f"{name}.md").read_text().split("---", 2)[2]
+tmp = tempfile.mkdtemp(prefix="skill-test-")
+def ask(p):
+    return subprocess.run(["agy", "-p", p, "--model", "gemini-4-hydrogen-low", "--mode", "plan", "--print-timeout", "90s"], capture_output=True, text=True, cwd=tmp, stdin=subprocess.DEVNULL).stdout.strip()
+end = "\nAnswer directly in at most 35 lines; use no tools; do not create a plan or modify files."
+with ThreadPoolExecutor(2) as ex:
+    without, using = ex.map(ask, (task + end, f"Follow this guide where it helps:\n{guide}\n\nTASK: {task}{end}"))
+if not without or not using: sys.exit("Gemini gave no answer (quota?). Not tested.")
+flip = random.random() < .5
+x, y = (using, without) if flip else (without, using)
+verdict = ask(f'Score two answers to: "{task}"\nCriteria:\n' + "\n".join(f"{i}. {c}" for i, c in enumerate(crit, 1)) + f"\n\n=== ANSWER X ===\n{x}\n\n=== ANSWER Y ===\n{y}\n\nFor each criterion say if each answer clearly meets it. Be strict. Reply with ONLY JSON: {{\"X\":[1,0,...],\"Y\":[...]}} with {len(crit)} numbers each. Use no tools.")
+print(f"--- WITHOUT ---\n{without}\n\n--- WITH ---\n{using}\n")
+try:
+    d = json.loads(re.search(r"\{.*\}", verdict, re.S)[0]); assert len(d["X"]) == len(d["Y"]) == len(crit)
+except Exception: sys.exit("The judge gave no usable score. Compare the answers yourself.")
+a, b = (d["Y"], d["X"]) if flip else (d["X"], d["Y"])
+print(f"{name}: without {sum(a)}/{len(crit)}, with {sum(b)}/{len(crit)}"); [print("  missed with skill:", c) for c, v in zip(crit, b) if not v]

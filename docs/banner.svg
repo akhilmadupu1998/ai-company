@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="AI Company: one command, a whole company" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1280" height="640" rx="20" fill="#12201c"/>
+<text x="64" y="118" font-size="76" font-weight="700" fill="#f6f1e4" letter-spacing="-2">AI Company</text>
+<text x="67" y="164" font-size="29" fill="#a9bbb1">One command. A whole company.</text>
+<rect x="836" y="58" width="380" height="104" rx="14" fill="#f2b84b"/>
+<text x="864" y="103" font-size="31" font-weight="700" fill="#12201c" font-family="Menlo, Consolas, monospace">/boss</text>
+<text x="864" y="138" font-size="22" fill="#3a2c08">leads all eleven departments</text>
+<path d="M1026 162V196M199 196H1081" stroke="#f2b84b" stroke-width="3" fill="none"/>
+<path d="M199 196V226" stroke="#f2b84b" stroke-width="3"/>
+<path d="M493 196V226" stroke="#f2b84b" stroke-width="3"/>
+<path d="M787 196V226" stroke="#f2b84b" stroke-width="3"/>
+<path d="M1081 196V226" stroke="#f2b84b" stroke-width="3"/>
+<rect x="64" y="226" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="84" y="274" font-size="25" font-weight="600" fill="#f6f1e4">Leadership</text>
+<text x="84" y="306" font-size="20" fill="#a9bbb1">plans, decisions</text>
+<rect x="358" y="226" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="378" y="274" font-size="25" font-weight="600" fill="#f6f1e4">Product &amp; research</text>
+<text x="378" y="306" font-size="20" fill="#a9bbb1">needs, facts</text>
+<rect x="652" y="226" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="672" y="274" font-size="25" font-weight="600" fill="#f6f1e4">Design</text>
+<text x="672" y="306" font-size="20" fill="#a9bbb1">brand, screens</text>
+<rect x="946" y="226" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="966" y="274" font-size="25" font-weight="600" fill="#f6f1e4">Engineering</text>
+<text x="966" y="306" font-size="20" fill="#a9bbb1">apps, sites, games</text>
+<rect x="64" y="358" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="84" y="406" font-size="25" font-weight="600" fill="#f6f1e4">Security &amp; ops</text>
+<text x="84" y="438" font-size="20" fill="#a9bbb1">safe releases</text>
+<rect x="358" y="358" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="378" y="406" font-size="25" font-weight="600" fill="#f6f1e4">Video &amp; sound</text>
+<text x="378" y="438" font-size="20" fill="#a9bbb1">reels, 3D, voice</text>
+<rect x="652" y="358" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="672" y="406" font-size="25" font-weight="600" fill="#f6f1e4">Writing</text>
+<text x="672" y="438" font-size="20" fill="#a9bbb1">articles, releases</text>
+<rect x="946" y="358" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="966" y="406" font-size="25" font-weight="600" fill="#f6f1e4">Marketing &amp; sales</text>
+<text x="966" y="438" font-size="20" fill="#a9bbb1">customers, support</text>
+<rect x="64" y="490" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="84" y="538" font-size="25" font-weight="600" fill="#f6f1e4">Money &amp; data</text>
+<text x="84" y="570" font-size="20" fill="#a9bbb1">prices, numbers</text>
+<rect x="358" y="490" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="378" y="538" font-size="25" font-weight="600" fill="#f6f1e4">People, law, trade</text>
+<text x="378" y="570" font-size="20" fill="#a9bbb1">contracts, hiring</text>
+<rect x="652" y="490" width="270" height="108" rx="12" fill="#1e332c"/>
+<text x="672" y="538" font-size="25" font-weight="600" fill="#f6f1e4">Improvement</text>
+<text x="672" y="570" font-size="20" fill="#a9bbb1">better every week</text>
+<rect x="947.5" y="491.5" width="267" height="105" rx="12" fill="none" stroke="#f2b84b" stroke-width="3"/>
+<text x="966" y="538" font-size="25" font-weight="600" fill="#f2b84b">Anything else</text>
+<text x="966" y="570" font-size="20" fill="#a9bbb1">the Specialist steps in</text>
+</svg>

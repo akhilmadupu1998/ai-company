@@ -14,7 +14,14 @@ def ffmpeg():
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 def fetch(url, n=20):
+    if not url.lower().startswith(("http://", "https://")): raise ValueError("web addresses only")   # never local files
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=n)
+
+def xml(url):
+    import xml.etree.ElementTree as E
+    t = fetch(url).read()
+    if b"<!DOCTYPE" in t or b"<!ENTITY" in t: raise ValueError("unexpected content in the reply")     # blocks XML tricks
+    return E.fromstring(t)
 
 def voice(a):
     """voice "text or file.txt" out.wav [voice] [speed]"""
@@ -45,7 +52,6 @@ def transcribe(a):
 
 def papers(a):
     """papers "topic" [count]   Crossref + arXiv, no account"""
-    import xml.etree.ElementTree as E
     q, n = urllib.parse.quote(a[0]), int(a[1]) if len(a) > 1 else 8
     try:
         for i in json.load(fetch(f"https://api.crossref.org/works?query={q}&rows={n}&filter=type:journal-article"))["message"]["items"]:
@@ -54,7 +60,7 @@ def papers(a):
     except Exception as e: print("Crossref failed:", e)
     try:
         ns = {"a": "http://www.w3.org/2005/Atom"}
-        for x in E.fromstring(fetch(f"https://export.arxiv.org/api/query?search_query=all:{q}&max_results={n}").read()).findall("a:entry", ns):
+        for x in xml(f"https://export.arxiv.org/api/query?search_query=all:{q}&max_results={n}").findall("a:entry", ns):
             print(f"[{x.find('a:published', ns).text[:4]}] {' '.join(x.find('a:title', ns).text.split())[:120]} | arXiv preprint | {x.find('a:id', ns).text}")
     except Exception as e: print("arXiv failed:", e)
 
@@ -88,9 +94,10 @@ def speed(a):
 def code(a):
     """code folder   security patterns, vulnerable packages, leaked keys; exit 1 if anything found or not checked"""
     d = a[0]; bad = 0
+    skip = subprocess.run(["git", "-C", d, "check-ignore", "-q", "."], capture_output=True).returncode == 0   # git ignores this folder: scanners would skip it and look clean
     env = dict(os.environ, SEMGREP_SEND_METRICS="off")
-    for name, cmd, get in (("Code patterns", ["semgrep", "scan", "--config", "p/security-audit", "--metrics=off", "--quiet", "--error", d], f"{SETUP} code"),
-                           ("Packages", ["osv-scanner", "scan", "source", "-r", d], "https://google.github.io/osv-scanner"),
+    for name, cmd, get in (("Code patterns", ["semgrep", "scan", "--config", "p/security-audit", "--metrics=off", "--quiet", "--error", *(["--no-git-ignore"] if skip else []), d], f"{SETUP} code"),
+                           ("Packages", ["osv-scanner", "scan", "source", "-r", *(["--no-ignore"] if skip else []), d], "https://google.github.io/osv-scanner"),
                            ("Keys", ["gitleaks", "dir", d, "--no-banner", "--redact"], "https://github.com/gitleaks/gitleaks")):
         if not shutil.which(cmd[0]): bad += 1; print(f"== {name}: NOT CHECKED, {cmd[0]} isn't installed. Free: {get}\n"); continue
         r = subprocess.run(cmd, capture_output=True, text=True, env=env); o = (r.stdout + r.stderr).strip()
@@ -161,12 +168,12 @@ def gif(a):
 
 def recent(a):
     """recent "topic" [days 30]   what people said lately: news, Hacker News, YouTube, GitHub. No keys; the topic leaves this computer"""
-    import datetime, xml.etree.ElementTree as E
+    import datetime
     from concurrent.futures import ThreadPoolExecutor
     t, days = a[0], int(a[1]) if len(a) > 1 else 30; q = urllib.parse.quote(t); now = time.time(); since = int(now - days * 86400)
     day = lambda s: datetime.datetime.fromtimestamp(s).strftime("%Y-%m-%d")
     def news():
-        x = E.fromstring(fetch(f"https://news.google.com/rss/search?q={q}+when:{days}d&hl=en-US&gl=US&ceid=US:en").read())
+        x = xml(f"https://news.google.com/rss/search?q={q}+when:{days}d&hl=en-US&gl=US&ceid=US:en")
         return [f"{i.findtext('pubDate')[5:16]} | {i.findtext('title')} | {i.findtext('link')[:140]}" for i in x.iter("item")][:8]
     def hackernews():
         d = json.load(fetch(f"https://hn.algolia.com/api/v1/search?query={q}&tags=story&hitsPerPage=8&numericFilters=created_at_i>{since}"))

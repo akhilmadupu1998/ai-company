@@ -1,1 +1,1 @@
-{"name":"kit-web","private":true,"dependencies":{"@axe-core/playwright":"^4.14.1","lighthouse":"^13.9.1","playwright":"^1.66.1"}}
+{"name":"kit-web","private":true,"dependencies":{"@axe-core/playwright":"4.14.1","lighthouse":"13.9.1","playwright":"1.66.1"}}

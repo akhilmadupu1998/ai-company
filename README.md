@@ -1,15 +1,37 @@
-<p align="center"><img src="docs/banner.svg" alt="AI Company: one command, a whole company. Boss leads eleven departments, from product and engineering to sales, money and law." width="100%"></p>
+<p align="center"><img src="docs/banner.svg" alt="Meet Boss, your personal AI CEO, who leads eleven departments: from product, design and engineering to sales, money and law." width="100%"></p>
 
-<p align="center"><b>Tell Boss what you want. A full team plans it, makes it, checks it and hands it over.</b><br>
-11 departments · 19 roles, 87 skills · one command · free with your own Claude Code</p>
+<h1 align="center">Meet Boss, your personal AI CEO</h1>
 
-<p align="center"><a href="#start">Start</a> · <a href="#what-you-can-ask-for">What you can ask for</a> · <a href="#how-it-works">How it works</a> · <a href="docs/WHAT-IT-COVERS.md">Full catalogue</a> · <a href="#you-stay-in-charge">Safety</a></p>
+<p align="center"><b>You bring the goal. Boss runs the company.</b><br>
+11 departments · 19 roles, 87 skills · one command · free add-on for Claude Code</p>
+
+<p align="center"><a href="#start">Start</a> · <a href="#try-these-first">Try these first</a> · <a href="#what-you-can-ask-for">What you can ask for</a> · <a href="#how-it-works">How it works</a> · <a href="docs/WHAT-IT-COVERS.md">Full catalogue</a> · <a href="#is-it-safe">Is it safe?</a></p>
 
 ---
 
-    /boss plan and launch a website for my bakery
+Boss is the CEO of your own AI company, with designers, developers, researchers, marketers, video producers, finance and more. Say what you want in plain words. Boss picks the team, runs the work, has it checked and brings you the result.
 
-You don't pick tools or prompts. Boss works out what the goal needs, brings in the right people, and comes back when it's done or when a decision is really yours.
+**You stay the owner.** Boss asks before anything is published, paid for or deleted.
+
+## Try these first
+
+Copy one into Claude Code after [installing](#start):
+
+```
+/boss design a poster for my bakery, opening this Saturday
+```
+```
+/boss build a tip calculator page that works well on a phone
+```
+```
+/boss compare three free ways to take online bookings, with sources
+```
+```
+/boss plan a weekend market stall on one page, with costs
+```
+```
+/boss read contract.pdf and list what I should push back on
+```
 
 ## What you can ask for
 
@@ -61,12 +83,15 @@ It shows what it will do, asks first, and sets up `~/ai-company`. Then open a ne
 **Update:** in `ai-company-download`, run `git pull`, then `bash install.sh` again. Your projects, board and lessons stay, and other files you changed are backed up first.
 **Remove:** `bash ~/ai-company/uninstall.sh`
 
-## You stay in charge
+## Is it safe?
 
-- Boss must ask before anything public, paid, live, deleted or shared.
-- A built-in check also stops risky commands it recognizes. It can't catch everything, such as a "Publish" button in a browser, so **read each question before saying yes** and keep Claude's permission questions on.
-- Never type passwords or keys into the chat.
-- Your work stays in your own folders. Claude Code runs under your account, and nothing is sent to the maker of this project. At most once a week it looks up new public skills on GitHub and skills.sh.
+- **You can read all of it.** Mostly plain text, plus ten small programs. Nothing compiled or hidden.
+- **No tracking, no account, no keys.** Nothing is sent to the maker of this project.
+- **We scanned the finished files.** No leaked keys, no known holes in the packages it uses, no hidden text. One strict scanner gives it a bad rating, because our safety check has to list the dangerous commands it stops. We read every match, and [explain them openly](SAFETY.md).
+- **Boss asks first** before anything public, paid, live, deleted or shared. A built-in check also stops risky commands it recognizes.
+- **It isn't perfect.** The check can't catch everything, such as a "Publish" button in a browser. Read each question before saying yes, and keep Claude's permission questions on.
+
+**[Everything we checked, and what we can't promise](SAFETY.md)**
 
 ## More power, still free
 
